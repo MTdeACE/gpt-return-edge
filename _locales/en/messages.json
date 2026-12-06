@@ -1,0 +1,62 @@
+{
+  "extensionName": {
+    "message": "GPT Return"
+  },
+  "extensionDescription": {
+    "message": "Mark selected text and return using ChatGPT search."
+  },
+  "mark": {
+    "message": "Mark this passage"
+  },
+  "returnTo": {
+    "message": "Return to marker"
+  },
+  "refresh": {
+    "message": "Refresh ChatGPT and try again."
+  },
+  "expanding": {
+    "message": "Opening the sidebar…"
+  },
+  "openingFallback": {
+    "message": "Trying to open ChatGPT search…"
+  },
+  "noMarker": {
+    "message": "Select text, right-click, and choose Mark this passage first."
+  },
+  "busy": {
+    "message": "Search in progress. Please wait."
+  },
+  "opening": {
+    "message": "Opening ChatGPT search…"
+  },
+  "openFailed": {
+    "message": "Could not open ChatGPT search (sidebar/search controls did not respond)."
+  },
+  "searching": {
+    "message": "Searching ChatGPT…"
+  },
+  "closed": {
+    "message": "Search closed or re-rendered. Right-click to retry."
+  },
+  "changed": {
+    "message": "Search text changed. Automatic selection stopped."
+  },
+  "multiple": {
+    "message": "Multiple results found. Select the correct one in ChatGPT search."
+  },
+  "wrongChat": {
+    "message": "The only result belongs to another chat. Please confirm manually."
+  },
+  "clicked": {
+    "message": "ChatGPT search result selected."
+  },
+  "unconfirmed": {
+    "message": "Could not verify a unique result. Select manually or use a shorter marker."
+  },
+  "failed": {
+    "message": "ChatGPT search failed. Right-click to retry."
+  },
+  "marked": {
+    "message": "Passage marked."
+  }
+}
