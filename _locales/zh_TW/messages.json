@@ -1,0 +1,62 @@
+{
+  "extensionName": {
+    "message": "GPT Return · 右鍵定位"
+  },
+  "extensionDescription": {
+    "message": "右鍵標記文字，再右鍵使用 ChatGPT 官方搜尋返回。"
+  },
+  "mark": {
+    "message": "標記此段文字"
+  },
+  "returnTo": {
+    "message": "返回標記位置"
+  },
+  "refresh": {
+    "message": "請重新整理 ChatGPT 頁面後重試。"
+  },
+  "expanding": {
+    "message": "正在自動展開左側邊欄…"
+  },
+  "openingFallback": {
+    "message": "正在嘗試開啟官方搜尋…"
+  },
+  "noMarker": {
+    "message": "請先選取文字，右鍵 → 標記此段文字"
+  },
+  "busy": {
+    "message": "正在搜尋，請勿重複操作"
+  },
+  "opening": {
+    "message": "正在開啟 ChatGPT 官方搜尋…"
+  },
+  "openFailed": {
+    "message": "未能自動開啟官方搜尋（側邊欄／搜尋控制項未回應）"
+  },
+  "searching": {
+    "message": "官方搜尋中…"
+  },
+  "closed": {
+    "message": "搜尋已關閉或重新呈現，請右鍵重試"
+  },
+  "changed": {
+    "message": "搜尋內容已變更，停止自動點選"
+  },
+  "multiple": {
+    "message": "有多個結果，請在官方搜尋視窗選擇正確的一項"
+  },
+  "wrongChat": {
+    "message": "唯一結果屬於其他對話，請手動確認"
+  },
+  "clicked": {
+    "message": "已點選官方搜尋結果"
+  },
+  "unconfirmed": {
+    "message": "未能確認唯一結果，請手動選擇或縮短標記文字"
+  },
+  "failed": {
+    "message": "官方搜尋操作失敗，請右鍵重試"
+  },
+  "marked": {
+    "message": "已標記此段文字"
+  }
+}
