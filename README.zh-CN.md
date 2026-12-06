@@ -1,12 +1,12 @@
 # GPT Return · Edge 右键定位
 
-[English](README.md) · [更新日志](CHANGELOG.md) · [隐私说明](PRIVACY.md)
+[English](README.md) · [更新日志](CHANGELOG.md) · [隐私说明](PRIVACY.md) · [MIT 许可证](LICENSE)
 
 GPT Return 是一个轻量级 Microsoft Edge 浏览器扩展，旨在解决 ChatGPT 长对话中历史消息动态加载、难以回到原阅读位置的问题。它不自行滚动或加载旧消息，而是保存选中文字，调用 ChatGPT 官方搜索完成定位。
 
 ## 安装
 
-1. 从 GitHub Releases（发布后可用）下载 `GPT-Return-Edge-v3.1.0.zip`，或下载仓库源码 ZIP 并解压。
+1. 从 GitHub Releases（发布后可用）下载 `GPT-Return-Edge-v3.2.0.zip`，或下载仓库源码 ZIP 并解压。
 2. 在 Edge 地址栏打开 `edge://extensions/`，启用开发人员模式。
 3. 禁用或移除旧版扩展，点击「加载解压缩的扩展」，选择直接包含 `manifest.json` 的文件夹。
 4. 刷新 ChatGPT 网页。
@@ -14,6 +14,8 @@ GPT Return 是一个轻量级 Microsoft Edge 浏览器扩展，旨在解决 Chat
 卸载旧版本可能清除原有标记，需重新标记。当前为本地加载版，未上架 Edge 扩展商店。
 
 ## 使用
+
+菜单与状态提示跟随浏览器界面语言，支持简体中文、繁体中文和英文（其他语言默认英文）。
 
 1. 鼠标选中一小段独特的文字，右键 → **标记此段文字**。
 2. 正常聊天、复制、浏览，标记不会因复制或生成新回答而改变。
@@ -35,4 +37,4 @@ Edge 可能将两个选项收纳到 GPT Return 的右键子菜单。插件只保
 
 ChatGPT 网页结构变化可能使自动操作失效。找不到搜索时可尝试展开侧栏重试；多个匹配时需手动选择。官方搜索实际跳转行为由 ChatGPT 决定，不保证精确滚动到原段落。此次发布准备未在真实登录 Edge 环境中独立验证。
 
-本项目与 OpenAI、Microsoft 无官方关联。目前尚未选择软件许可证。
+本项目与 OpenAI、Microsoft 无官方关联。采用 [MIT 许可证](LICENSE)。
