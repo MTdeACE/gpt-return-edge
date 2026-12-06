@@ -1,0 +1,62 @@
+{
+  "extensionName": {
+    "message": "GPT Return · 右键定位"
+  },
+  "extensionDescription": {
+    "message": "右键标记文字，再右键使用 ChatGPT 官方搜索返回。"
+  },
+  "mark": {
+    "message": "标记此段文字"
+  },
+  "returnTo": {
+    "message": "返回标记位置"
+  },
+  "refresh": {
+    "message": "请刷新 ChatGPT 页面后重试。"
+  },
+  "expanding": {
+    "message": "正在自动展开左侧边栏…"
+  },
+  "openingFallback": {
+    "message": "正在尝试打开官方搜索…"
+  },
+  "noMarker": {
+    "message": "请先选中文字，右键 → 标记此段文字"
+  },
+  "busy": {
+    "message": "正在搜索，请勿重复操作"
+  },
+  "opening": {
+    "message": "正在打开 ChatGPT 官方搜索…"
+  },
+  "openFailed": {
+    "message": "未能自动打开官方搜索（侧栏/搜索控件未响应）"
+  },
+  "searching": {
+    "message": "官方搜索中…"
+  },
+  "closed": {
+    "message": "搜索已关闭或被重新渲染，请右键重试"
+  },
+  "changed": {
+    "message": "搜索内容已改变，停止自动点击"
+  },
+  "multiple": {
+    "message": "有多个结果，请在官方搜索窗口选择正确的一项"
+  },
+  "wrongChat": {
+    "message": "唯一结果属于其他会话，请手动确认"
+  },
+  "clicked": {
+    "message": "已点击官方搜索结果"
+  },
+  "unconfirmed": {
+    "message": "未能确认唯一结果，请手动选择或缩短标记文字"
+  },
+  "failed": {
+    "message": "官方搜索操作失败，请右键重试"
+  },
+  "marked": {
+    "message": "已标记此段文字"
+  }
+}
