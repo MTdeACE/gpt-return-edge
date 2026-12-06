@@ -3,8 +3,8 @@ const PATTERNS = ['https://chatgpt.com/*', 'https://chat.openai.com/*'];
 const KEY = 'gptr:v3:marker';
 chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.removeAll(() => {
-    chrome.contextMenus.create({id:'mark', title:'标记此段文字', contexts:['selection'], documentUrlPatterns:PATTERNS});
-    chrome.contextMenus.create({id:'return', title:'返回标记位置', contexts:['all'], documentUrlPatterns:PATTERNS});
+    chrome.contextMenus.create({id:'mark', title:chrome.i18n.getMessage('mark'), contexts:['selection'], documentUrlPatterns:PATTERNS});
+    chrome.contextMenus.create({id:'return', title:chrome.i18n.getMessage('returnTo'), contexts:['all'], documentUrlPatterns:PATTERNS});
   });
 });
 async function handleClick(info, tab) {
@@ -21,6 +21,6 @@ async function handleClick(info, tab) {
       const marker = (await chrome.storage.local.get(KEY))[KEY];
       await notify({type:'gptr-return',marker});
     }
-  } catch (e) { console.warn('GPT Return: 请刷新 ChatGPT 页面后重试。',e); }
+  } catch (e) { console.warn('GPT Return: '+chrome.i18n.getMessage('refresh'),e); }
 }
 chrome.contextMenus.onClicked.addListener((info,tab)=>{void handleClick(info,tab);});
