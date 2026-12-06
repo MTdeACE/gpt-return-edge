@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "GPT Return · 右键定位",
+  "version": "3.1.0",
+  "description": "右键标记文字，再右键使用 ChatGPT 官方搜索返回。",
+  "permissions": [
+    "contextMenus",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "js": [
+        "return.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
