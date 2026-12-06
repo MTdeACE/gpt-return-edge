@@ -2,7 +2,7 @@
 
 A lightweight Microsoft Edge extension for returning to a marked passage in a long ChatGPT conversation using ChatGPT's built-in chat search.
 
-[简体中文](README.zh-CN.md) · [Changelog](CHANGELOG.md) · [Privacy](PRIVACY.md)
+[简体中文](README.zh-CN.md) · [Changelog](CHANGELOG.md) · [Privacy](PRIVACY.md) · [MIT License](LICENSE)
 
 ## Why GPT Return?
 
@@ -19,7 +19,7 @@ Long ChatGPT conversations can be difficult to navigate when older messages are 
 
 ## Installation (Microsoft Edge)
 
-1. Download `GPT-Return-Edge-v3.1.0.zip` from the Releases page, if published, or download the repository source ZIP.
+1. Download `GPT-Return-Edge-v3.2.0.zip` from the Releases page, if published, or download the repository source ZIP.
 2. Extract the archive. Locate the folder containing `manifest.json`.
 3. Open `edge://extensions/` in Edge, and enable **Developer mode**.
 4. Disable or remove any previous GPT Return installation, then select **Load unpacked** and choose the folder containing `manifest.json`.
@@ -29,10 +29,12 @@ This extension is installed locally; it is not distributed through the Microsoft
 
 ## Usage
 
+Menu labels and notifications follow the browser UI language: English (default), Simplified Chinese and Traditional Chinese.
+
 1. Select a short, distinctive phrase in a ChatGPT conversation.
-2. Right-click and choose **标记此段文字** (Mark this passage).
+2. Right-click and choose **Mark this passage**.
 3. Continue chatting normally. Copying text does not change the marker.
-4. Right-click anywhere on the ChatGPT page and choose **返回标记位置** (Return to marker).
+4. Right-click anywhere on the ChatGPT page and choose **Return to marker**.
 5. The extension attempts to open official search, fill the saved phrase, and click a unique, sufficiently verified result. ChatGPT controls the actual navigation.
 
 Edge may group the commands in a GPT Return submenu. If the search is ambiguous, choose the correct result yourself. If opening search fails, retry with the sidebar expanded.
@@ -62,4 +64,4 @@ Manual regression checks: marking and ordinary copying; returning with the sideb
 
 The marker is stored in the browser's extension-local storage and submitted to ChatGPT's official search only when requested. See [PRIVACY.md](PRIVACY.md). GPT Return is an independent project, not affiliated with OpenAI or Microsoft.
 
-No license has been selected yet. Publication does not by itself grant permission to redistribute or modify this project.
+Licensed under the [MIT License](LICENSE).
