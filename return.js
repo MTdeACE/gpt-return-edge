@@ -60,7 +60,7 @@
     if(button){button.click();field=await waitForField(valid,1600);if(field||!valid())return field;}
     const opener=sidebarButton();
     if(opener){
-      status('正在自动展开左侧边栏…');
+      status(chrome.i18n.getMessage('expanding'));
       opener.click();
       const until=Date.now()+4500;
       while(valid() && Date.now()<until){
@@ -72,7 +72,7 @@
     // Final fallback: invoke the webpage's own search shortcut handler internally.
     // No browser shortcut is registered and the user never needs to press a key.
     if(valid()){
-      status('正在尝试打开官方搜索…');
+      status(chrome.i18n.getMessage('openingFallback'));
       const target=document.activeElement||document.body;
       target.dispatchEvent(new KeyboardEvent('keydown',{key:'k',code:'KeyK',ctrlKey:true,bubbles:true,cancelable:true,composed:true}));
       return await waitForField(valid,2200);
@@ -103,44 +103,44 @@
     return rows.map(el=>({el, semantic:isResult(el), exact:norm(el.innerText||el.textContent).toLocaleLowerCase().includes(q), signature:[el.getAttribute('href'),el.getAttribute('id'),norm(el.innerText||el.textContent)].join('|')}));
   }
   async function restore(marker){
-    if(!marker?.text){status('请先选中文字，右键 → 标记此段文字');return;}
-    if(job){status('正在搜索，请勿重复操作');return;}
+    if(!marker?.text){status(chrome.i18n.getMessage('noMarker'));return;}
+    if(job){status(chrome.i18n.getMessage('busy'));return;}
     const j={marker, path:location.pathname};job=j;
     const valid=()=>job===j && location.pathname===j.path;
     try{
-      status('正在打开 ChatGPT 官方搜索…');
+      status(chrome.i18n.getMessage('opening'));
       let field=await openOfficialSearch(valid);
       if(!valid())return;
-      if(!field){status('未能自动打开官方搜索（侧栏/搜索控件未响应）',7000);return;}
+      if(!field){status(chrome.i18n.getMessage('openFailed'),7000);return;}
       const initial=JSON.stringify(results(resultScope(field),marker.text).map(r=>r.signature));
-      setQuery(field,marker.text);status('官方搜索中…',15000);
+      setQuery(field,marker.text);status(chrome.i18n.getMessage('searching'),15000);
       const begin=Date.now();let stable='',stableAt=begin;
       while(valid() && Date.now()-begin<18000){
         await sleep(180);if(!valid())return;
-        if(!visible(field)){const replacement=searchField();if(replacement && (replacement.value??replacement.textContent)===marker.text)field=replacement;else {status('搜索已关闭或被重新渲染，请右键重试');return;}}
-        if((field.value??field.textContent)!==marker.text){status('搜索内容已改变，停止自动点击');return;}
+        if(!visible(field)){const replacement=searchField();if(replacement && (replacement.value??replacement.textContent)===marker.text)field=replacement;else {status(chrome.i18n.getMessage('closed'));return;}}
+        if((field.value??field.textContent)!==marker.text){status(chrome.i18n.getMessage('changed'));return;}
         const root=resultScope(field), all=results(root,marker.text);
         const sig=JSON.stringify(all.map(r=>r.signature));if(sig!==stable){stable=sig;stableAt=Date.now();}
         const busy=!!root&&get('[aria-busy="true"],[role="progressbar"],[data-testid*="loading" i]',root).length>0;
         if(busy||Date.now()-begin<1800||Date.now()-stableAt<950)continue;
-        if(all.length>1){status('有多个结果，请在官方搜索窗口选择正确的一项',6500);return;}
+        if(all.length>1){status(chrome.i18n.getMessage('multiple'),6500);return;}
         if(all.length===1){
           const chosen=all[0],href=chosen.el.closest('a[href]')?.getAttribute('href')||chosen.el.querySelector('a[href*="/c/"]')?.getAttribute('href')||'';
           const expected=marker.path.match(/\/c\/[^/]+/)?.[0];
           const found=href?new URL(href,location.href).pathname.match(/\/c\/[^/]+/)?.[0]:null;
-          if(expected&&found&&expected!==found){status('唯一结果属于其他会话，请手动确认',6500);return;}
+          if(expected&&found&&expected!==found){status(chrome.i18n.getMessage('wrongChat'),6500);return;}
           if(chosen.exact||(chosen.semantic&&sig!==initial)){
-            status('已点击官方搜索结果');chosen.el.click();return;
+            status(chrome.i18n.getMessage('clicked'));chosen.el.click();return;
           }
         }
       }
-      if(valid())status('未能确认唯一结果，请手动选择或缩短标记文字',6500);
-    }catch(error){console.warn('[GPT Return v3.1]',error);status('官方搜索操作失败，请右键重试',6500);}
+      if(valid())status(chrome.i18n.getMessage('unconfirmed'),6500);
+    }catch(error){console.warn('[GPT Return v3.2]',error);status(chrome.i18n.getMessage('failed'),6500);}
     finally{if(job===j)job=null;}
   }
   chrome.runtime.onMessage.addListener((message,sender)=>{
     if(sender.id!==chrome.runtime.id)return;
-    if(message.type==='gptr-marked'){if(job)job=null;status('已标记此段文字');}
+    if(message.type==='gptr-marked'){if(job)job=null;status(chrome.i18n.getMessage('marked'));}
     if(message.type==='gptr-return')void restore(message.marker);
   });
 })();
